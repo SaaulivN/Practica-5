@@ -36,25 +36,22 @@ public class Juego {
             System.out.println();
         }
 
-        // Las cartas que quedan en el mazo se agregan a la pila de cartas no repartidas
         while (!mazo.getMazo().isEmpty()) {
             mazo.agregarCartaAPila(mazo.getMazo().remove(0));
         }
 
-        // Mostrar estado de la pila de cartas no repartidas
         System.out.println("Pozo de cartas:");
         for (Carta carta : mazo.getPilaCartas()) {
             System.out.println("  " + carta);
         }
 
-        // Regresar una carta de la pila al mazo
+        //Removemos una carta de la pila y la regresamos al mazo
         Carta cartaDevuelta = mazo.quitarCartaDePila();
         if (cartaDevuelta != null) {
             mazo.getMazo().add(cartaDevuelta);
             System.out.println("\nSe regresó la carta al mazo: " + cartaDevuelta);
         }
 
-        // Mostrar estado final del mazo
         System.out.println("\n Mazo:");
         for (Carta carta : mazo.getMazo()) {
             System.out.println("  " + carta);
